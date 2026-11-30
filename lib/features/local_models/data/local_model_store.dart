@@ -228,6 +228,24 @@ class LocalModelStoreNotifier extends Notifier<LocalModelState> {
         ),
 
         LocalModelInfo(
+          id: 'preset_qwen38_9b_heretic',
+          name: 'Qwen3.8-9B-heretic-uncensored.Q4_K_M.gguf',
+          filePath: '/storage/emulated/0/Download/Qwen3.8-9B-heretic-uncensored.Q4_K_M.gguf',
+          downloadUrl: 'https://huggingface.co/mradermacher/Qwen3.8-9B-heretic-uncensored-GGUF/resolve/main/Qwen3.8-9B-heretic-uncensored.Q4_K_M.gguf',
+          fileSizeBytes: 5629109728, // ~5.2 GB
+          type: LocalModelType.uncensoredGguf,
+          quantization: 'Q4_K_M',
+          isLoadedInRam: false,
+          ramUsageMb: 6800,
+          contextSize: 4096,
+          threads: 4,
+          gpuLayers: 0,
+          description: '🔓 Qwen 3.8 9B heretic (uncensored). The only phone-sized model in the "294 tests on uncensored models" study: answered all 12 everyday questions and 7 of 8 right-answer questions. Biggest model this phone can run: close other apps first. Use Test to check it on your phone.',
+          isDefault: false,
+          importedAt: DateTime.now(),
+        ),
+
+        LocalModelInfo(
           id: 'preset_gemma3_4b_uncensored',
           name: 'gemma-3-4b-it-abliterated.q4_k_m.gguf',
           filePath: '/storage/emulated/0/Download/gemma-3-4b-it-abliterated.q4_k_m.gguf',

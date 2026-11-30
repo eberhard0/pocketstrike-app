@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pocketstrike/app/theme/glass_tokens.dart';
 import 'package:pocketstrike/features/local_models/data/local_model_info.dart';
 import 'package:pocketstrike/features/local_models/data/local_model_store.dart';
+import 'package:pocketstrike/features/local_models/ui/model_check_screen.dart';
 import 'package:pocketstrike/shared/widgets/app_icons.dart';
 import 'package:pocketstrike/shared/widgets/glass_card.dart';
 
@@ -816,6 +817,33 @@ class _LocalModelsScreenState extends ConsumerState<LocalModelsScreen> {
                     ),
                   ),
                   const SizedBox(width: 6),
+
+                  // Test button: the 14-question self-test (model_check.dart)
+                  if (model.type != LocalModelType.imageModel) ...[
+                    SizedBox(
+                      height: 32,
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          backgroundColor: tokens.glassColor,
+                          side: BorderSide(color: tokens.glassBorder, width: 0.8),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(tokens.radiusSm),
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                        ),
+                        onPressed: state.isLoadingModel
+                            ? null
+                            : () {
+                                HapticFeedback.selectionClick();
+                                Navigator.of(context).push(MaterialPageRoute<void>(
+                                  builder: (_) => ModelCheckScreen(model: model),
+                                ));
+                              },
+                        child: const Text('Test', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                  ],
 
                   // Set Active Button
                   SizedBox(
